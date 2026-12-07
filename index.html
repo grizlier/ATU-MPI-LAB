@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>MPI Практикум</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+		<header class="top">
+			<button class="brand" id="home">
+				<span class="logo">M</span>
+				<span>MPI <small>ПРАКТИКУМ</small></span>
+			</button>
+			<div class="topright">
+				<span class="progressText" id="progressText">0 / 100 выполнено</span>
+				<button class="iconbtn" id="theme" aria-label="Тема">◐</button>
+			</div>
+		</header>
+		<div class="layout">
+			<aside class="sidebar">
+				<div class="sidehead">
+					<h2>Задания</h2>
+					<button id="clearProgress" class="smallbtn" title="Сброс прогресса">Сброс</button>
+				</div>
+				<input id="search" class="search" placeholder="Поиск по номеру или теме…">
+				<div class="filter" id="filters"></div>
+				<div id="tasklist" class="tasklist"></div>
+			</aside>
+
+			<main class="main">
+				<div class="welcome" id="welcome">
+					<div class="eyebrow">ИНТЕРАКТИВНЫЙ УЧЕБНЫЙ ЦЕНТР</div>
+					<h1>MPI — от первых процессов<br>до виртуальных топологий</h1>
+					<p>Теория, 100 заданий и встроенная симуляция обмена между процессами. Выбирай задание слева, изучай ход решения и запускай модель.</p>
+					<div class="welcomecards">
+						<div>
+							<b>100</b>
+							<span>заданий</span>
+						</div>
+					
+						<div>
+							<b>7</b>
+							<span>разделов</span>
+						</div>
+					
+						<div>
+							<b>2</b>
+							<span>темы оформления</span>
+						</div>
+					</div>
+					<button class="primary" id="start">Начать с задания 1 →</button>
+				</div>
+				
+				<section id="workspace" class="workspace hidden">
+					<div class="crumb" id="crumb"></div>
+					
+					<div class="taskhead">
+						<div>
+							<div class="eyebrow" id="sectionLabel"></div>
+							<h1 id="taskTitle"></h1>
+						</div>
+						
+						<button id="done" class="donebtn">✓ Отметить выполненным</button>
+					</div>
+					
+					<div class="taskstatement" id="statement"></div>
+					
+					<div class="tabs">
+						<button class="tab active" data-tab="theory">Теория</button>
+						<button class="tab" data-tab="practice">Практика</button>
+						<button class="tab" data-tab="algorithm">Алгоритм</button>
+					</div>
+					
+					<article id="theory" class="tabcontent"></article>
+					
+					<article id="practice" class="tabcontent hidden">
+						<div class="practiceintro">
+							<h2>Симулятор выполнения</h2>
+							<p>Настрой число процессов и исходные значения. Симулятор покажет работу MPI на учебных данных.</p>
+						</div>
+						
+						<div class="controls">
+							<label>Количество процессов
+								<select id="processes">
+									<option>2</option>
+									<option>3</option>
+									<option selected>4</option>
+									<option>5</option>
+									<option>6</option>
+									<option>8</option>
+									<option>12</option>
+								</select>
+							</label>
+							
+							<label class="wide">Значения процессов (через запятую)<input id="values" value="10,20,30,40" placeholder="10, 20, 30, 40"></label>
+							<button id="run" class="primary">▶ Запустить симуляцию</button>
+						</div>
+						
+						<div class="output" id="output">
+							<div class="outputempty">Нажми «Запустить симуляцию», чтобы увидеть результат.</div>
+						</div>
+						<div class="notice">
+							<b>Важно:</b> это браузерная модель логики задания, а не запуск настоящего MPI-кода с компилятором. Для заданий с коммуникациями визуализируются данные, сообщения и ожидаемый результат.
+						</div>
+					</article>
+					
+					<article id="algorithm" class="tabcontent hidden"></article>
+					
+					<div class="bottomnav">
+						<button id="prev">← Предыдущее</button>
+						<span id="navnum"></span>
+						<button id="next">Следующее →</button>
+					</div>
+				</section>
+			</main>
+		</div>
+		
+		<script type="module" src="app.js"></script>
+	</body>
+</html>
